@@ -1,0 +1,149 @@
+{
+    "findings": [
+        {
+            "line": 32,
+            "type": "authentication",
+            "file": "test\\trustlab\\auth.py",
+            "evidence": "def authenticated():"
+        },
+        {
+            "line": 33,
+            "type": "authorization",
+            "file": "test\\trustlab\\auth.py",
+            "evidence": "if g.principal is None:"
+        },
+        {
+            "line": 38,
+            "type": "authorization",
+            "file": "test\\trustlab\\auth.py",
+            "evidence": "def decorate(fn):"
+        },
+        {
+            "line": 41,
+            "type": "authorization",
+            "file": "test\\trustlab\\auth.py",
+            "evidence": "if authenticated().role not in roles:"
+        },
+        {
+            "line": 47,
+            "type": "permission_scope",
+            "file": "test\\trustlab\\auth.py",
+            "evidence": "def require_scope(scope):"
+        },
+        {
+            "line": 52,
+            "type": "authorization",
+            "file": "test\\trustlab\\auth.py",
+            "evidence": "if p.role != Role.SYSTEM or scope not in p.scopes:"
+        },
+        {
+            "line": 53,
+            "type": "authorization",
+            "file": "test\\trustlab\\auth.py",
+            "evidence": "abort(403)"
+        },
+        {
+            "line": 2,
+            "type": "authentication",
+            "file": "test\\trustlab\\routes.py",
+            "evidence": "from .auth import Role, authenticated, require_roles, require_scope, TOKENS"
+        },
+        {
+            "line": 5,
+            "type": "authorization",
+            "file": "test\\trustlab\\routes.py",
+            "evidence": ""
+        },
+        {
+            "line": 20,
+            "type": "authorization",
+            "file": "test\\trustlab\\routes.py",
+            "evidence": "if not p or p.role == Role.SYSTEM or not users.get(p.id):"
+        },
+        {
+            "line": 34,
+            "type": "authorization",
+            "file": "test\\trustlab\\routes.py",
+            "evidence": "@require_roles(Role.USER)"
+        },
+        {
+            "line": 39,
+            "type": "authorization",
+            "file": "test\\trustlab\\routes.py",
+            "evidence": "@require_roles(Role.USER)"
+        },
+        {
+            "line": 44,
+            "type": "authorization",
+            "file": "test\\trustlab\\routes.py",
+            "evidence": "@require_roles(Role.MODERATOR, Role.ADMIN)"
+        },
+        {
+            "line": 55,
+            "type": "authorization",
+            "file": "test\\trustlab\\routes.py",
+            "evidence": "if p.role != Role.ADMIN:"
+        },
+        {
+            "line": 63,
+            "type": "authorization",
+            "file": "test\\trustlab\\routes.py",
+            "evidence": "@require_roles(Role.ADMIN)"
+        },
+        {
+            "line": 68,
+            "type": "authorization",
+            "file": "test\\trustlab\\routes.py",
+            "evidence": "@require_roles(Role.MODERATOR, Role.ADMIN)"
+        },
+        {
+            "line": 74,
+            "type": "authorization",
+            "file": "test\\trustlab\\routes.py",
+            "evidence": "@require_scope('maintenance:read')"
+        },
+        {
+            "line": 79,
+            "type": "authorization",
+            "file": "test\\trustlab\\routes.py",
+            "evidence": "@require_scope('maintenance:write')"
+        },
+        {
+            "line": 10,
+            "type": "authorization",
+            "file": "test\\trustlab\\services.py",
+            "evidence": "def can_read(principal, doc):"
+        },
+        {
+            "line": 13,
+            "type": "authorization",
+            "file": "test\\trustlab\\services.py",
+            "evidence": "(principal.role == Role.USER and principal.id == doc['owner'])))"
+        },
+        {
+            "line": 17,
+            "type": "authorization",
+            "file": "test\\trustlab\\services.py",
+            "evidence": "if not can_read(principal, doc):"
+        },
+        {
+            "line": 23,
+            "type": "authorization",
+            "file": "test\\trustlab\\services.py",
+            "evidence": "if principal.role != Role.USER or principal.id != doc['owner']:"
+        },
+        {
+            "line": 29,
+            "type": "authorization",
+            "file": "test\\trustlab\\services.py",
+            "evidence": "if principal.role not in (Role.MODERATOR, Role.ADMIN):"
+        }
+    ],
+    "failed_chunks": [],
+    "rejected_findings": [],
+    "statistics": {
+        "files": 5,
+        "chunks": 14,
+        "successful_chunks": 14
+    }
+}
