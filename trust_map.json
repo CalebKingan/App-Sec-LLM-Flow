@@ -1,0 +1,312 @@
+{
+    "trust_layers": [
+        {
+            "name": "Role.ADMIN",
+            "requirements": [
+                "Role.ADMIN"
+            ],
+            "evidence_ids": [
+                24,
+                25,
+                27,
+                28,
+                32,
+                35
+            ]
+        },
+        {
+            "name": "Role.MODERATOR",
+            "requirements": [
+                "Role.MODERATOR"
+            ],
+            "evidence_ids": [
+                24,
+                28,
+                32,
+                35
+            ]
+        },
+        {
+            "name": "Role.SYSTEM",
+            "requirements": [
+                "Role.SYSTEM"
+            ],
+            "evidence_ids": [
+                16,
+                19
+            ]
+        },
+        {
+            "name": "Role.USER",
+            "requirements": [
+                "Role.USER"
+            ],
+            "evidence_ids": [
+                22,
+                23,
+                33,
+                34
+            ]
+        }
+    ],
+    "permission_scopes": [
+        {
+            "scope": "maintenance:read",
+            "evidence_ids": [
+                29
+            ],
+            "associated_roles": [
+                "Role.SYSTEM"
+            ],
+            "association_evidence": [
+                {
+                    "role": "Role.SYSTEM",
+                    "file": "test\\trustlab\\auth.py",
+                    "line": 24,
+                    "code": "Principal(5, Role.SYSTEM, frozenset({'maintenance:read'}))"
+                },
+                {
+                    "role": "Role.SYSTEM",
+                    "file": "test\\trustlab\\auth.py",
+                    "line": 25,
+                    "code": "Principal(6, Role.SYSTEM, frozenset({'maintenance:read', 'maintenance:write'}))"
+                }
+            ]
+        },
+        {
+            "scope": "maintenance:write",
+            "evidence_ids": [
+                30
+            ],
+            "associated_roles": [
+                "Role.SYSTEM"
+            ],
+            "association_evidence": [
+                {
+                    "role": "Role.SYSTEM",
+                    "file": "test\\trustlab\\auth.py",
+                    "line": 25,
+                    "code": "Principal(6, Role.SYSTEM, frozenset({'maintenance:read', 'maintenance:write'}))"
+                }
+            ]
+        }
+    ],
+    "ownership_conditions": [],
+    "authorization_mechanisms": [
+        "authenticated",
+        "require_roles",
+        "require_scope"
+    ],
+    "source_findings": [
+        {
+            "id": 1,
+            "file": "test\\trustlab\\auth.py",
+            "line": 6,
+            "code": "class Role(str, Enum):"
+        },
+        {
+            "id": 2,
+            "file": "test\\trustlab\\auth.py",
+            "line": 7,
+            "code": "USER = 'user'"
+        },
+        {
+            "id": 3,
+            "file": "test\\trustlab\\auth.py",
+            "line": 8,
+            "code": "MODERATOR = 'moderator'"
+        },
+        {
+            "id": 4,
+            "file": "test\\trustlab\\auth.py",
+            "line": 9,
+            "code": "ADMIN = 'admin'"
+        },
+        {
+            "id": 5,
+            "file": "test\\trustlab\\auth.py",
+            "line": 10,
+            "code": "SYSTEM = 'system'"
+        },
+        {
+            "id": 6,
+            "file": "test\\trustlab\\auth.py",
+            "line": 12,
+            "code": "@dataclass(frozen=True)"
+        },
+        {
+            "id": 7,
+            "file": "test\\trustlab\\auth.py",
+            "line": 13,
+            "code": "class Principal:"
+        },
+        {
+            "id": 8,
+            "file": "test\\trustlab\\auth.py",
+            "line": 14,
+            "code": "id: int"
+        },
+        {
+            "id": 9,
+            "file": "test\\trustlab\\auth.py",
+            "line": 15,
+            "code": "role: Role"
+        },
+        {
+            "id": 10,
+            "file": "test\\trustlab\\auth.py",
+            "line": 16,
+            "code": "scopes: frozenset = frozenset()"
+        },
+        {
+            "id": 11,
+            "file": "test\\trustlab\\auth.py",
+            "line": 28,
+            "code": "def load_principal():"
+        },
+        {
+            "id": 12,
+            "file": "test\\trustlab\\auth.py",
+            "line": 32,
+            "code": "def authenticated():"
+        },
+        {
+            "id": 13,
+            "file": "test\\trustlab\\auth.py",
+            "line": 33,
+            "code": "if g.principal is None:"
+        },
+        {
+            "id": 14,
+            "file": "test\\trustlab\\auth.py",
+            "line": 37,
+            "code": "def require_roles(*roles):"
+        },
+        {
+            "id": 15,
+            "file": "test\\trustlab\\auth.py",
+            "line": 41,
+            "code": "if authenticated().role not in roles:"
+        },
+        {
+            "id": 16,
+            "file": "test\\trustlab\\auth.py",
+            "line": 52,
+            "code": "if p.role != Role.SYSTEM or scope not in p.scopes:"
+        },
+        {
+            "id": 17,
+            "file": "test\\trustlab\\auth.py",
+            "line": 53,
+            "code": "abort(403)"
+        },
+        {
+            "id": 18,
+            "file": "test\\trustlab\\routes.py",
+            "line": 8,
+            "code": "from .auth import Role, authenticated, require_roles, require_scope, TOKENS"
+        },
+        {
+            "id": 19,
+            "file": "test\\trustlab\\routes.py",
+            "line": 29,
+            "code": "if not p or p.role == Role.SYSTEM or not users.get(p.id):"
+        },
+        {
+            "id": 20,
+            "file": "test\\trustlab\\routes.py",
+            "line": 39,
+            "code": "p = authenticated()"
+        },
+        {
+            "id": 21,
+            "file": "test\\trustlab\\routes.py",
+            "line": 45,
+            "code": "return read_document(g.principal, doc_id)"
+        },
+        {
+            "id": 22,
+            "file": "test\\trustlab\\routes.py",
+            "line": 48,
+            "code": "@require_roles(Role.USER)"
+        },
+        {
+            "id": 23,
+            "file": "test\\trustlab\\routes.py",
+            "line": 53,
+            "code": "@require_roles(Role.USER)"
+        },
+        {
+            "id": 24,
+            "file": "test\\trustlab\\routes.py",
+            "line": 63,
+            "code": "@require_roles(Role.MODERATOR, Role.ADMIN)"
+        },
+        {
+            "id": 25,
+            "file": "test\\trustlab\\routes.py",
+            "line": 75,
+            "code": "if p.role != Role.ADMIN:"
+        },
+        {
+            "id": 26,
+            "file": "test\\trustlab\\routes.py",
+            "line": 76,
+            "code": "abort(403)"
+        },
+        {
+            "id": 27,
+            "file": "test\\trustlab\\routes.py",
+            "line": 87,
+            "code": "@require_roles(Role.ADMIN)"
+        },
+        {
+            "id": 28,
+            "file": "test\\trustlab\\routes.py",
+            "line": 93,
+            "code": "@require_roles(Role.MODERATOR, Role.ADMIN)"
+        },
+        {
+            "id": 29,
+            "file": "test\\trustlab\\routes.py",
+            "line": 104,
+            "code": "@require_scope('maintenance:read')"
+        },
+        {
+            "id": 30,
+            "file": "test\\trustlab\\routes.py",
+            "line": 114,
+            "code": "@require_scope('maintenance:write')"
+        },
+        {
+            "id": 31,
+            "file": "test\\trustlab\\services.py",
+            "line": 16,
+            "code": "return doc['public'] or (principal is not None and ("
+        },
+        {
+            "id": 32,
+            "file": "test\\trustlab\\services.py",
+            "line": 17,
+            "code": "principal.role in (Role.MODERATOR, Role.ADMIN) or"
+        },
+        {
+            "id": 33,
+            "file": "test\\trustlab\\services.py",
+            "line": 18,
+            "code": "(principal.role == Role.USER and principal.id == doc['owner'])))"
+        },
+        {
+            "id": 34,
+            "file": "test\\trustlab\\services.py",
+            "line": 32,
+            "code": "if principal.role != Role.USER or principal.id != doc['owner']:"
+        },
+        {
+            "id": 35,
+            "file": "test\\trustlab\\services.py",
+            "line": 42,
+            "code": "if principal.role not in (Role.MODERATOR, Role.ADMIN):"
+        }
+    ]
+}

@@ -1,0 +1,215 @@
+{
+    "authenticated": {
+        "authentication_required": true,
+        "roles_from_arguments": false,
+        "required_roles": [],
+        "scope_from_arguments": false,
+        "operator": null,
+        "classification": "GUARD",
+        "file": "test\\trustlab\\auth.py",
+        "line": 32,
+        "source": "def authenticated():\n    if g.principal is None:\n        abort(401)\n    return g.principal",
+        "status": "inferred"
+    },
+    "require_roles": {
+        "authentication_required": true,
+        "roles_from_arguments": true,
+        "required_roles": [],
+        "scope_from_arguments": false,
+        "operator": "AND",
+        "classification": "GUARD",
+        "file": "test\\trustlab\\auth.py",
+        "line": 37,
+        "source": "def require_roles(*roles):\n    def decorate(fn):\n        @wraps(fn)\n        def wrapped(*args, **kwargs):\n            if authenticated().role not in roles:\n                abort(403)\n            return fn(*args, **kwargs)\n        return wrapped\n    return decorate",
+        "status": "inferred"
+    },
+    "require_scope": {
+        "authentication_required": true,
+        "roles_from_arguments": false,
+        "required_roles": [],
+        "scope_from_arguments": true,
+        "operator": null,
+        "classification": "GUARD",
+        "file": "test\\trustlab\\auth.py",
+        "line": 47,
+        "source": "def require_scope(scope):\n    def decorate(fn):\n        @wraps(fn)\n        def wrapped(*args, **kwargs):\n            p = authenticated()\n            if p.role != Role.SYSTEM or scope not in p.scopes:\n                abort(403)\n            return fn(*args, **kwargs)\n        return wrapped\n    return decorate",
+        "status": "inferred"
+    },
+    "login": {
+        "authentication_required": true,
+        "roles_from_arguments": false,
+        "required_roles": [
+            "SYSTEM"
+        ],
+        "scope_from_arguments": false,
+        "operator": "AND",
+        "classification": "GUARD",
+        "file": "test\\trustlab\\routes.py",
+        "line": 25,
+        "source": "@api.post('/login')\ndef login():\n    token = request.json.get('demo_token')\n    p = TOKENS.get(token)\n    if not p or p.role == Role.SYSTEM or not users.get(p.id):\n        abort(401)\n    subprocess.run(\n        [sys.executable, '-c', \"print('trustlab-login')\"],\n        check=True, capture_output=True,\n    )\n    return {'token': token}",
+        "status": "inferred"
+    },
+    "me": {
+        "authentication_required": true,
+        "roles_from_arguments": false,
+        "required_roles": [],
+        "scope_from_arguments": false,
+        "operator": null,
+        "classification": "GUARD",
+        "file": "test\\trustlab\\routes.py",
+        "line": 37,
+        "source": "@api.get('/me')\ndef me():\n    p = authenticated()\n    subprocess.check_output([sys.executable, '-c', \"print('trustlab-me')\"])\n    return {'id': p.id, 'role': p.role.value}",
+        "status": "inferred"
+    },
+    "document": {
+        "authentication_required": null,
+        "roles_from_arguments": false,
+        "required_roles": [],
+        "scope_from_arguments": false,
+        "operator": null,
+        "classification": "GUARD",
+        "file": "test\\trustlab\\routes.py",
+        "line": 43,
+        "source": "@api.get('/documents/<int:doc_id>')\ndef document(doc_id):\n    return read_document(g.principal, doc_id)",
+        "status": "inferred"
+    },
+    "update_document": {
+        "authentication_required": null,
+        "roles_from_arguments": false,
+        "required_roles": [
+            "USER"
+        ],
+        "scope_from_arguments": false,
+        "operator": null,
+        "classification": "GUARD",
+        "file": "test\\trustlab\\routes.py",
+        "line": 47,
+        "source": "@api.patch('/documents/<int:doc_id>')\n@require_roles(Role.USER)\ndef update_document(doc_id):\n    return edit_document(g.principal, doc_id, request.json['title'])",
+        "status": "inferred"
+    },
+    "export_document": {
+        "authentication_required": null,
+        "roles_from_arguments": false,
+        "required_roles": [
+            "USER"
+        ],
+        "scope_from_arguments": false,
+        "operator": null,
+        "classification": "GUARD",
+        "file": "test\\trustlab\\routes.py",
+        "line": 52,
+        "source": "@api.get('/documents/<int:doc_id>/export')\n@require_roles(Role.USER)\ndef export_document(doc_id):\n    doc = get_document(doc_id)\n    subprocess.run(\n        [sys.executable, '-c', \"print('trustlab-export')\"],\n        check=True, capture_output=True,\n    )\n    return {'export': doc['body']}",
+        "status": "inferred"
+    },
+    "queue": {
+        "authentication_required": null,
+        "roles_from_arguments": true,
+        "required_roles": [
+            "MODERATOR",
+            "ADMIN"
+        ],
+        "scope_from_arguments": false,
+        "operator": "OR",
+        "classification": "GUARD",
+        "file": "test\\trustlab\\routes.py",
+        "line": 62,
+        "source": "@api.get('/moderation/queue')\n@require_roles(Role.MODERATOR, Role.ADMIN)\ndef queue():\n    subprocess.getoutput('echo trustlab-moderation-queue')\n    return {'documents': [d for d in docs.values() if d['flagged']]}",
+        "status": "inferred"
+    },
+    "disable": {
+        "authentication_required": true,
+        "roles_from_arguments": false,
+        "required_roles": [
+            "ADMIN"
+        ],
+        "scope_from_arguments": false,
+        "operator": "AND",
+        "classification": "GUARD",
+        "file": "test\\trustlab\\routes.py",
+        "line": 72,
+        "source": "@api.post('/admin/users/<int:user_id>/disable')\ndef disable(user_id):\n    p = authenticated()\n    if p.role != Role.ADMIN:\n        abort(403)\n    if user_id not in users:\n        abort(404)\n    subprocess.call(\n        [sys.executable, '-c', \"print('trustlab-disable-user')\"],\n        stdout=subprocess.DEVNULL,\n    )\n    users[user_id] = False\n    return {'disabled': user_id}",
+        "status": "inferred"
+    },
+    "get_settings": {
+        "authentication_required": null,
+        "roles_from_arguments": true,
+        "required_roles": [
+            "ADMIN"
+        ],
+        "scope_from_arguments": false,
+        "operator": null,
+        "classification": "GUARD",
+        "file": "test\\trustlab\\routes.py",
+        "line": 86,
+        "source": "@api.get('/admin/settings')\n@require_roles(Role.ADMIN)\ndef get_settings():\n    subprocess.getstatusoutput('echo trustlab-admin-settings')\n    return settings",
+        "status": "inferred"
+    },
+    "update_settings": {
+        "authentication_required": null,
+        "roles_from_arguments": true,
+        "required_roles": [
+            "MODERATOR",
+            "ADMIN"
+        ],
+        "scope_from_arguments": false,
+        "operator": "AND",
+        "classification": "GUARD",
+        "file": "test\\trustlab\\routes.py",
+        "line": 92,
+        "source": "@api.patch('/admin/settings')\n@require_roles(Role.MODERATOR, Role.ADMIN)\ndef update_settings():\n    registration = bool(request.json['registration'])\n    subprocess.check_call(\n        [sys.executable, '-c', \"print('trustlab-update-settings')\"],\n        stdout=subprocess.DEVNULL,\n    )\n    settings['registration'] = registration\n    return settings",
+        "status": "inferred"
+    },
+    "status": {
+        "authentication_required": null,
+        "roles_from_arguments": false,
+        "required_roles": [],
+        "scope_from_arguments": true,
+        "operator": null,
+        "classification": "GUARD",
+        "file": "test\\trustlab\\routes.py",
+        "line": 103,
+        "source": "@api.get('/internal/status')\n@require_scope('maintenance:read')\ndef status():\n    with subprocess.Popen(\n        [sys.executable, '-c', \"print('trustlab-maintenance-status')\"],\n        stdout=subprocess.PIPE,\n    ) as command:\n        command.communicate()\n    return {'document_count': len(docs)}",
+        "status": "inferred"
+    },
+    "reindex": {
+        "authentication_required": null,
+        "roles_from_arguments": false,
+        "required_roles": [],
+        "scope_from_arguments": true,
+        "operator": null,
+        "classification": "GUARD",
+        "file": "test\\trustlab\\routes.py",
+        "line": 113,
+        "source": "@api.post('/internal/reindex')\n@require_scope('maintenance:write')\ndef reindex():\n    subprocess.check_output([sys.executable, '-c', \"print('trustlab-reindex')\"])\n    return {'indexed': len(docs)}",
+        "status": "inferred"
+    },
+    "edit_document": {
+        "authentication_required": null,
+        "roles_from_arguments": false,
+        "required_roles": [
+            "USER"
+        ],
+        "scope_from_arguments": false,
+        "operator": "AND",
+        "classification": "GUARD",
+        "file": "test\\trustlab\\services.py",
+        "line": 30,
+        "source": "def edit_document(principal, doc_id, title):\n    doc = get_document(doc_id)\n    if principal.role != Role.USER or principal.id != doc['owner']:\n        abort(403)\n    subprocess.check_call(\n        [sys.executable, '-c', \"print('trustlab-edit-document')\"],\n        stdout=subprocess.DEVNULL,\n    )\n    doc['title'] = title\n    return doc",
+        "status": "inferred"
+    },
+    "review_document": {
+        "authentication_required": null,
+        "roles_from_arguments": true,
+        "required_roles": [
+            "MODERATOR",
+            "ADMIN"
+        ],
+        "scope_from_arguments": false,
+        "operator": "OR",
+        "classification": "GUARD",
+        "file": "test\\trustlab\\services.py",
+        "line": 41,
+        "source": "def review_document(principal, doc_id):\n    if principal.role not in (Role.MODERATOR, Role.ADMIN):\n        abort(403)\n    doc = get_document(doc_id)\n    subprocess.call(\n        [sys.executable, '-c', \"print('trustlab-review-document')\"],\n        stdout=subprocess.DEVNULL,\n    )\n    doc['flagged'] = False\n    return doc",
+        "status": "inferred"
+    }
+}

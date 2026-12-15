@@ -1,0 +1,21 @@
+[
+    {
+        "name": "load_principal",
+        "file": "test\\trustlab\\auth.py",
+        "start": 28,
+        "end": 30,
+        "arguments": [],
+        "source": "def load_principal():\n    header = request.headers.get('Authorization', '')\n    g.principal = TOKENS.get(header[7:]) if header.startswith('Bearer ') else None"
+    },
+    {
+        "name": "can_read",
+        "file": "test\\trustlab\\services.py",
+        "start": 15,
+        "end": 18,
+        "arguments": [
+            "principal",
+            "doc"
+        ],
+        "source": "def can_read(principal, doc):\n    return doc['public'] or (principal is not None and (\n        principal.role in (Role.MODERATOR, Role.ADMIN) or\n        (principal.role == Role.USER and principal.id == doc['owner'])))"
+    }
+]

@@ -1,0 +1,1301 @@
+{
+    "sinks": [
+        {
+            "file": "test\\trustlab\\routes.py",
+            "line": 16,
+            "sink_evidence": "    os.system('echo trustlab-health')",
+            "function": "health",
+            "trust_layers": [],
+            "excluded_roles": [],
+            "required_scopes": [],
+            "scope_associated_roles": [],
+            "scope_role_associations": [],
+            "authentication_required": null,
+            "access_requirements": {
+                "kind": "constant",
+                "value": true
+            },
+            "additional_conditions": [],
+            "unresolved_restrictions": [],
+            "supplementary_authorization_rules": [],
+            "decorator_roles": [],
+            "inline_roles": [],
+            "resolved_by": [],
+            "restriction_type": "NO_LOCAL_CHECK",
+            "resolution": "deterministic_local",
+            "evidence": [],
+            "role_constraints": {}
+        },
+        {
+            "file": "test\\trustlab\\routes.py",
+            "line": 21,
+            "sink_evidence": "    with os.popen('echo trustlab-public-documents') as command:",
+            "function": "public_documents",
+            "trust_layers": [],
+            "excluded_roles": [],
+            "required_scopes": [],
+            "scope_associated_roles": [],
+            "scope_role_associations": [],
+            "authentication_required": null,
+            "access_requirements": {
+                "kind": "constant",
+                "value": true
+            },
+            "additional_conditions": [],
+            "unresolved_restrictions": [],
+            "supplementary_authorization_rules": [],
+            "decorator_roles": [],
+            "inline_roles": [],
+            "resolved_by": [],
+            "restriction_type": "NO_LOCAL_CHECK",
+            "resolution": "deterministic_local",
+            "evidence": [],
+            "role_constraints": {}
+        },
+        {
+            "file": "test\\trustlab\\routes.py",
+            "line": 106,
+            "sink_evidence": "    with subprocess.Popen(",
+            "function": "status",
+            "trust_layers": [
+                "Role.SYSTEM"
+            ],
+            "excluded_roles": [],
+            "required_scopes": [
+                "maintenance:read"
+            ],
+            "scope_associated_roles": [
+                "Role.SYSTEM"
+            ],
+            "scope_role_associations": [
+                {
+                    "scope": "maintenance:read",
+                    "associated_roles": [
+                        "Role.SYSTEM"
+                    ],
+                    "evidence": [
+                        {
+                            "role": "Role.SYSTEM",
+                            "file": "test\\trustlab\\auth.py",
+                            "line": 24,
+                            "code": "Principal(5, Role.SYSTEM, frozenset({'maintenance:read'}))"
+                        },
+                        {
+                            "role": "Role.SYSTEM",
+                            "file": "test\\trustlab\\auth.py",
+                            "line": 25,
+                            "code": "Principal(6, Role.SYSTEM, frozenset({'maintenance:read', 'maintenance:write'}))"
+                        }
+                    ]
+                }
+            ],
+            "authentication_required": null,
+            "access_requirements": {
+                "operator": "AND",
+                "operands": [
+                    {
+                        "kind": "role",
+                        "subject": "p.role",
+                        "operator": "IN",
+                        "roles": [
+                            "Role.SYSTEM"
+                        ],
+                        "evidence": {
+                            "file": "test\\trustlab\\auth.py",
+                            "line": 52,
+                            "end_line": 52,
+                            "code": "p.role != Role.SYSTEM or scope not in p.scopes",
+                            "required_truth": false,
+                            "guard_kind": "deny",
+                            "branch": {
+                                "file": "test\\trustlab\\auth.py",
+                                "line": 53,
+                                "end_line": 53,
+                                "code": "                abort(403)"
+                            }
+                        }
+                    },
+                    {
+                        "kind": "scope",
+                        "subject": "p.scopes",
+                        "operator": "IN",
+                        "scope": "maintenance:read",
+                        "evidence": {
+                            "file": "test\\trustlab\\auth.py",
+                            "line": 52,
+                            "end_line": 52,
+                            "code": "p.role != Role.SYSTEM or scope not in p.scopes",
+                            "required_truth": false,
+                            "guard_kind": "deny",
+                            "branch": {
+                                "file": "test\\trustlab\\auth.py",
+                                "line": 53,
+                                "end_line": 53,
+                                "code": "                abort(403)"
+                            }
+                        }
+                    }
+                ]
+            },
+            "additional_conditions": [],
+            "unresolved_restrictions": [],
+            "supplementary_authorization_rules": [
+                {
+                    "name": "require_scope",
+                    "validation": "source_verified",
+                    "claims": {
+                        "authentication_required": true,
+                        "required_roles": [],
+                        "roles_from_arguments": false,
+                        "scope_from_arguments": true,
+                        "operator": null
+                    }
+                }
+            ],
+            "decorator_roles": [
+                "Role.SYSTEM"
+            ],
+            "inline_roles": [],
+            "resolved_by": [
+                "decorator"
+            ],
+            "restriction_type": "SCOPE",
+            "resolution": "deterministic_local",
+            "evidence": [
+                {
+                    "file": "test\\trustlab\\routes.py",
+                    "line": 104,
+                    "end_line": 104,
+                    "code": "require_scope('maintenance:read')",
+                    "origin": "decorator"
+                },
+                {
+                    "file": "test\\trustlab\\auth.py",
+                    "line": 52,
+                    "end_line": 52,
+                    "code": "p.role != Role.SYSTEM or scope not in p.scopes",
+                    "required_truth": false,
+                    "guard_kind": "deny",
+                    "branch": {
+                        "file": "test\\trustlab\\auth.py",
+                        "line": 53,
+                        "end_line": 53,
+                        "code": "                abort(403)"
+                    }
+                }
+            ],
+            "role_constraints": {
+                "p.role": {
+                    "allowed_roles": [
+                        "Role.SYSTEM"
+                    ],
+                    "excluded_roles": []
+                }
+            }
+        },
+        {
+            "file": "test\\trustlab\\routes.py",
+            "line": 31,
+            "sink_evidence": "    subprocess.run(",
+            "function": "login",
+            "trust_layers": [],
+            "excluded_roles": [
+                "Role.SYSTEM"
+            ],
+            "required_scopes": [],
+            "scope_associated_roles": [],
+            "scope_role_associations": [],
+            "authentication_required": true,
+            "access_requirements": {
+                "operator": "AND",
+                "operands": [
+                    {
+                        "kind": "authentication",
+                        "subject": "p",
+                        "required": true,
+                        "evidence": {
+                            "file": "test\\trustlab\\routes.py",
+                            "line": 29,
+                            "end_line": 29,
+                            "code": "not p or p.role == Role.SYSTEM or not users.get(p.id)",
+                            "required_truth": false,
+                            "guard_kind": "deny",
+                            "branch": {
+                                "file": "test\\trustlab\\routes.py",
+                                "line": 30,
+                                "end_line": 30,
+                                "code": "        abort(401)"
+                            }
+                        }
+                    },
+                    {
+                        "kind": "role",
+                        "subject": "p.role",
+                        "operator": "NOT_IN",
+                        "roles": [
+                            "Role.SYSTEM"
+                        ],
+                        "evidence": {
+                            "file": "test\\trustlab\\routes.py",
+                            "line": 29,
+                            "end_line": 29,
+                            "code": "not p or p.role == Role.SYSTEM or not users.get(p.id)",
+                            "required_truth": false,
+                            "guard_kind": "deny",
+                            "branch": {
+                                "file": "test\\trustlab\\routes.py",
+                                "line": 30,
+                                "end_line": 30,
+                                "code": "        abort(401)"
+                            }
+                        }
+                    },
+                    {
+                        "kind": "unresolved",
+                        "expression": "users.get(p.id)",
+                        "required_truth": true,
+                        "reason": "Unsupported authorization expression",
+                        "evidence": {
+                            "file": "test\\trustlab\\routes.py",
+                            "line": 29,
+                            "end_line": 29,
+                            "code": "not p or p.role == Role.SYSTEM or not users.get(p.id)",
+                            "required_truth": false,
+                            "guard_kind": "deny",
+                            "branch": {
+                                "file": "test\\trustlab\\routes.py",
+                                "line": 30,
+                                "end_line": 30,
+                                "code": "        abort(401)"
+                            }
+                        },
+                        "supplementary_classification": {
+                            "category": "authorization",
+                            "validated": true
+                        }
+                    }
+                ]
+            },
+            "additional_conditions": [],
+            "unresolved_restrictions": [
+                {
+                    "kind": "unresolved",
+                    "expression": "users.get(p.id)",
+                    "required_truth": true,
+                    "reason": "Unsupported authorization expression",
+                    "evidence": {
+                        "file": "test\\trustlab\\routes.py",
+                        "line": 29,
+                        "end_line": 29,
+                        "code": "not p or p.role == Role.SYSTEM or not users.get(p.id)",
+                        "required_truth": false,
+                        "guard_kind": "deny",
+                        "branch": {
+                            "file": "test\\trustlab\\routes.py",
+                            "line": 30,
+                            "end_line": 30,
+                            "code": "        abort(401)"
+                        }
+                    },
+                    "supplementary_classification": {
+                        "category": "authorization",
+                        "validated": true
+                    }
+                }
+            ],
+            "supplementary_authorization_rules": [],
+            "decorator_roles": [],
+            "inline_roles": [],
+            "resolved_by": [
+                "inline_guard"
+            ],
+            "restriction_type": "ROLE",
+            "resolution": "partial",
+            "evidence": [
+                {
+                    "file": "test\\trustlab\\routes.py",
+                    "line": 29,
+                    "end_line": 29,
+                    "code": "not p or p.role == Role.SYSTEM or not users.get(p.id)",
+                    "required_truth": false,
+                    "guard_kind": "deny",
+                    "branch": {
+                        "file": "test\\trustlab\\routes.py",
+                        "line": 30,
+                        "end_line": 30,
+                        "code": "        abort(401)"
+                    }
+                }
+            ],
+            "role_constraints": {
+                "p.role": {
+                    "allowed_roles": null,
+                    "excluded_roles": [
+                        "Role.SYSTEM"
+                    ]
+                }
+            }
+        },
+        {
+            "file": "test\\trustlab\\routes.py",
+            "line": 56,
+            "sink_evidence": "    subprocess.run(",
+            "function": "export_document",
+            "trust_layers": [
+                "Role.USER"
+            ],
+            "excluded_roles": [],
+            "required_scopes": [],
+            "scope_associated_roles": [],
+            "scope_role_associations": [],
+            "authentication_required": null,
+            "access_requirements": {
+                "kind": "role",
+                "subject": "authenticated().role",
+                "operator": "IN",
+                "roles": [
+                    "Role.USER"
+                ],
+                "evidence": {
+                    "file": "test\\trustlab\\auth.py",
+                    "line": 41,
+                    "end_line": 41,
+                    "code": "authenticated().role not in roles",
+                    "required_truth": false,
+                    "guard_kind": "deny",
+                    "branch": {
+                        "file": "test\\trustlab\\auth.py",
+                        "line": 42,
+                        "end_line": 42,
+                        "code": "                abort(403)"
+                    }
+                }
+            },
+            "additional_conditions": [],
+            "unresolved_restrictions": [],
+            "supplementary_authorization_rules": [
+                {
+                    "name": "require_roles",
+                    "validation": "source_verified",
+                    "claims": {
+                        "authentication_required": true,
+                        "required_roles": [],
+                        "roles_from_arguments": true,
+                        "scope_from_arguments": false,
+                        "operator": "AND"
+                    }
+                }
+            ],
+            "decorator_roles": [
+                "Role.USER"
+            ],
+            "inline_roles": [],
+            "resolved_by": [
+                "decorator"
+            ],
+            "restriction_type": "ROLE",
+            "resolution": "deterministic_local",
+            "evidence": [
+                {
+                    "file": "test\\trustlab\\routes.py",
+                    "line": 53,
+                    "end_line": 53,
+                    "code": "require_roles(Role.USER)",
+                    "origin": "decorator"
+                },
+                {
+                    "file": "test\\trustlab\\auth.py",
+                    "line": 41,
+                    "end_line": 41,
+                    "code": "authenticated().role not in roles",
+                    "required_truth": false,
+                    "guard_kind": "deny",
+                    "branch": {
+                        "file": "test\\trustlab\\auth.py",
+                        "line": 42,
+                        "end_line": 42,
+                        "code": "                abort(403)"
+                    }
+                }
+            ],
+            "role_constraints": {
+                "authenticated().role": {
+                    "allowed_roles": [
+                        "Role.USER"
+                    ],
+                    "excluded_roles": []
+                }
+            }
+        },
+        {
+            "file": "test\\trustlab\\routes.py",
+            "line": 79,
+            "sink_evidence": "    subprocess.call(",
+            "function": "disable",
+            "trust_layers": [
+                "Role.ADMIN"
+            ],
+            "excluded_roles": [],
+            "required_scopes": [],
+            "scope_associated_roles": [],
+            "scope_role_associations": [],
+            "authentication_required": null,
+            "access_requirements": {
+                "operator": "AND",
+                "operands": [
+                    {
+                        "kind": "role",
+                        "subject": "p.role",
+                        "operator": "IN",
+                        "roles": [
+                            "Role.ADMIN"
+                        ],
+                        "evidence": {
+                            "file": "test\\trustlab\\routes.py",
+                            "line": 75,
+                            "end_line": 75,
+                            "code": "p.role != Role.ADMIN",
+                            "required_truth": false,
+                            "guard_kind": "deny",
+                            "branch": {
+                                "file": "test\\trustlab\\routes.py",
+                                "line": 76,
+                                "end_line": 76,
+                                "code": "        abort(403)"
+                            }
+                        }
+                    },
+                    {
+                        "kind": "condition",
+                        "operator": "IN",
+                        "left": "user_id",
+                        "right": "users",
+                        "expression": "user_id in users",
+                        "evidence": {
+                            "file": "test\\trustlab\\routes.py",
+                            "line": 77,
+                            "end_line": 77,
+                            "code": "user_id not in users",
+                            "required_truth": false,
+                            "guard_kind": "deny",
+                            "branch": {
+                                "file": "test\\trustlab\\routes.py",
+                                "line": 78,
+                                "end_line": 78,
+                                "code": "        abort(404)"
+                            }
+                        }
+                    }
+                ]
+            },
+            "additional_conditions": [
+                {
+                    "kind": "condition",
+                    "operator": "IN",
+                    "left": "user_id",
+                    "right": "users",
+                    "expression": "user_id in users",
+                    "evidence": {
+                        "file": "test\\trustlab\\routes.py",
+                        "line": 77,
+                        "end_line": 77,
+                        "code": "user_id not in users",
+                        "required_truth": false,
+                        "guard_kind": "deny",
+                        "branch": {
+                            "file": "test\\trustlab\\routes.py",
+                            "line": 78,
+                            "end_line": 78,
+                            "code": "        abort(404)"
+                        }
+                    }
+                }
+            ],
+            "unresolved_restrictions": [],
+            "supplementary_authorization_rules": [],
+            "decorator_roles": [],
+            "inline_roles": [
+                "Role.ADMIN"
+            ],
+            "resolved_by": [
+                "inline_guard"
+            ],
+            "restriction_type": "ROLE",
+            "resolution": "deterministic_local",
+            "evidence": [
+                {
+                    "file": "test\\trustlab\\routes.py",
+                    "line": 75,
+                    "end_line": 75,
+                    "code": "p.role != Role.ADMIN",
+                    "required_truth": false,
+                    "guard_kind": "deny",
+                    "branch": {
+                        "file": "test\\trustlab\\routes.py",
+                        "line": 76,
+                        "end_line": 76,
+                        "code": "        abort(403)"
+                    }
+                },
+                {
+                    "file": "test\\trustlab\\routes.py",
+                    "line": 77,
+                    "end_line": 77,
+                    "code": "user_id not in users",
+                    "required_truth": false,
+                    "guard_kind": "deny",
+                    "branch": {
+                        "file": "test\\trustlab\\routes.py",
+                        "line": 78,
+                        "end_line": 78,
+                        "code": "        abort(404)"
+                    }
+                }
+            ],
+            "role_constraints": {
+                "p.role": {
+                    "allowed_roles": [
+                        "Role.ADMIN"
+                    ],
+                    "excluded_roles": []
+                }
+            }
+        },
+        {
+            "file": "test\\trustlab\\routes.py",
+            "line": 96,
+            "sink_evidence": "    subprocess.check_call(",
+            "function": "update_settings",
+            "trust_layers": [
+                "Role.ADMIN",
+                "Role.MODERATOR"
+            ],
+            "excluded_roles": [],
+            "required_scopes": [],
+            "scope_associated_roles": [],
+            "scope_role_associations": [],
+            "authentication_required": null,
+            "access_requirements": {
+                "kind": "role",
+                "subject": "authenticated().role",
+                "operator": "IN",
+                "roles": [
+                    "Role.ADMIN",
+                    "Role.MODERATOR"
+                ],
+                "evidence": {
+                    "file": "test\\trustlab\\auth.py",
+                    "line": 41,
+                    "end_line": 41,
+                    "code": "authenticated().role not in roles",
+                    "required_truth": false,
+                    "guard_kind": "deny",
+                    "branch": {
+                        "file": "test\\trustlab\\auth.py",
+                        "line": 42,
+                        "end_line": 42,
+                        "code": "                abort(403)"
+                    }
+                }
+            },
+            "additional_conditions": [],
+            "unresolved_restrictions": [],
+            "supplementary_authorization_rules": [
+                {
+                    "name": "require_roles",
+                    "validation": "source_verified",
+                    "claims": {
+                        "authentication_required": true,
+                        "required_roles": [],
+                        "roles_from_arguments": true,
+                        "scope_from_arguments": false,
+                        "operator": "AND"
+                    }
+                }
+            ],
+            "decorator_roles": [
+                "Role.ADMIN",
+                "Role.MODERATOR"
+            ],
+            "inline_roles": [],
+            "resolved_by": [
+                "decorator"
+            ],
+            "restriction_type": "ROLE",
+            "resolution": "deterministic_local",
+            "evidence": [
+                {
+                    "file": "test\\trustlab\\routes.py",
+                    "line": 93,
+                    "end_line": 93,
+                    "code": "require_roles(Role.MODERATOR, Role.ADMIN)",
+                    "origin": "decorator"
+                },
+                {
+                    "file": "test\\trustlab\\auth.py",
+                    "line": 41,
+                    "end_line": 41,
+                    "code": "authenticated().role not in roles",
+                    "required_truth": false,
+                    "guard_kind": "deny",
+                    "branch": {
+                        "file": "test\\trustlab\\auth.py",
+                        "line": 42,
+                        "end_line": 42,
+                        "code": "                abort(403)"
+                    }
+                }
+            ],
+            "role_constraints": {
+                "authenticated().role": {
+                    "allowed_roles": [
+                        "Role.ADMIN",
+                        "Role.MODERATOR"
+                    ],
+                    "excluded_roles": []
+                }
+            }
+        },
+        {
+            "file": "test\\trustlab\\routes.py",
+            "line": 40,
+            "sink_evidence": "    subprocess.check_output([sys.executable, '-c', \"print('trustlab-me')\"])",
+            "function": "me",
+            "trust_layers": [],
+            "excluded_roles": [],
+            "required_scopes": [],
+            "scope_associated_roles": [],
+            "scope_role_associations": [],
+            "authentication_required": null,
+            "access_requirements": {
+                "kind": "constant",
+                "value": true
+            },
+            "additional_conditions": [],
+            "unresolved_restrictions": [],
+            "supplementary_authorization_rules": [],
+            "decorator_roles": [],
+            "inline_roles": [],
+            "resolved_by": [],
+            "restriction_type": "NO_LOCAL_CHECK",
+            "resolution": "deterministic_local",
+            "evidence": [],
+            "role_constraints": {}
+        },
+        {
+            "file": "test\\trustlab\\routes.py",
+            "line": 116,
+            "sink_evidence": "    subprocess.check_output([sys.executable, '-c', \"print('trustlab-reindex')\"])",
+            "function": "reindex",
+            "trust_layers": [
+                "Role.SYSTEM"
+            ],
+            "excluded_roles": [],
+            "required_scopes": [
+                "maintenance:write"
+            ],
+            "scope_associated_roles": [
+                "Role.SYSTEM"
+            ],
+            "scope_role_associations": [
+                {
+                    "scope": "maintenance:write",
+                    "associated_roles": [
+                        "Role.SYSTEM"
+                    ],
+                    "evidence": [
+                        {
+                            "role": "Role.SYSTEM",
+                            "file": "test\\trustlab\\auth.py",
+                            "line": 25,
+                            "code": "Principal(6, Role.SYSTEM, frozenset({'maintenance:read', 'maintenance:write'}))"
+                        }
+                    ]
+                }
+            ],
+            "authentication_required": null,
+            "access_requirements": {
+                "operator": "AND",
+                "operands": [
+                    {
+                        "kind": "role",
+                        "subject": "p.role",
+                        "operator": "IN",
+                        "roles": [
+                            "Role.SYSTEM"
+                        ],
+                        "evidence": {
+                            "file": "test\\trustlab\\auth.py",
+                            "line": 52,
+                            "end_line": 52,
+                            "code": "p.role != Role.SYSTEM or scope not in p.scopes",
+                            "required_truth": false,
+                            "guard_kind": "deny",
+                            "branch": {
+                                "file": "test\\trustlab\\auth.py",
+                                "line": 53,
+                                "end_line": 53,
+                                "code": "                abort(403)"
+                            }
+                        }
+                    },
+                    {
+                        "kind": "scope",
+                        "subject": "p.scopes",
+                        "operator": "IN",
+                        "scope": "maintenance:write",
+                        "evidence": {
+                            "file": "test\\trustlab\\auth.py",
+                            "line": 52,
+                            "end_line": 52,
+                            "code": "p.role != Role.SYSTEM or scope not in p.scopes",
+                            "required_truth": false,
+                            "guard_kind": "deny",
+                            "branch": {
+                                "file": "test\\trustlab\\auth.py",
+                                "line": 53,
+                                "end_line": 53,
+                                "code": "                abort(403)"
+                            }
+                        }
+                    }
+                ]
+            },
+            "additional_conditions": [],
+            "unresolved_restrictions": [],
+            "supplementary_authorization_rules": [
+                {
+                    "name": "require_scope",
+                    "validation": "source_verified",
+                    "claims": {
+                        "authentication_required": true,
+                        "required_roles": [],
+                        "roles_from_arguments": false,
+                        "scope_from_arguments": true,
+                        "operator": null
+                    }
+                }
+            ],
+            "decorator_roles": [
+                "Role.SYSTEM"
+            ],
+            "inline_roles": [],
+            "resolved_by": [
+                "decorator"
+            ],
+            "restriction_type": "SCOPE",
+            "resolution": "deterministic_local",
+            "evidence": [
+                {
+                    "file": "test\\trustlab\\routes.py",
+                    "line": 114,
+                    "end_line": 114,
+                    "code": "require_scope('maintenance:write')",
+                    "origin": "decorator"
+                },
+                {
+                    "file": "test\\trustlab\\auth.py",
+                    "line": 52,
+                    "end_line": 52,
+                    "code": "p.role != Role.SYSTEM or scope not in p.scopes",
+                    "required_truth": false,
+                    "guard_kind": "deny",
+                    "branch": {
+                        "file": "test\\trustlab\\auth.py",
+                        "line": 53,
+                        "end_line": 53,
+                        "code": "                abort(403)"
+                    }
+                }
+            ],
+            "role_constraints": {
+                "p.role": {
+                    "allowed_roles": [
+                        "Role.SYSTEM"
+                    ],
+                    "excluded_roles": []
+                }
+            }
+        },
+        {
+            "file": "test\\trustlab\\routes.py",
+            "line": 65,
+            "sink_evidence": "    subprocess.getoutput('echo trustlab-moderation-queue')",
+            "function": "queue",
+            "trust_layers": [
+                "Role.ADMIN",
+                "Role.MODERATOR"
+            ],
+            "excluded_roles": [],
+            "required_scopes": [],
+            "scope_associated_roles": [],
+            "scope_role_associations": [],
+            "authentication_required": null,
+            "access_requirements": {
+                "kind": "role",
+                "subject": "authenticated().role",
+                "operator": "IN",
+                "roles": [
+                    "Role.ADMIN",
+                    "Role.MODERATOR"
+                ],
+                "evidence": {
+                    "file": "test\\trustlab\\auth.py",
+                    "line": 41,
+                    "end_line": 41,
+                    "code": "authenticated().role not in roles",
+                    "required_truth": false,
+                    "guard_kind": "deny",
+                    "branch": {
+                        "file": "test\\trustlab\\auth.py",
+                        "line": 42,
+                        "end_line": 42,
+                        "code": "                abort(403)"
+                    }
+                }
+            },
+            "additional_conditions": [],
+            "unresolved_restrictions": [],
+            "supplementary_authorization_rules": [
+                {
+                    "name": "require_roles",
+                    "validation": "source_verified",
+                    "claims": {
+                        "authentication_required": true,
+                        "required_roles": [],
+                        "roles_from_arguments": true,
+                        "scope_from_arguments": false,
+                        "operator": "AND"
+                    }
+                }
+            ],
+            "decorator_roles": [
+                "Role.ADMIN",
+                "Role.MODERATOR"
+            ],
+            "inline_roles": [],
+            "resolved_by": [
+                "decorator"
+            ],
+            "restriction_type": "ROLE",
+            "resolution": "deterministic_local",
+            "evidence": [
+                {
+                    "file": "test\\trustlab\\routes.py",
+                    "line": 63,
+                    "end_line": 63,
+                    "code": "require_roles(Role.MODERATOR, Role.ADMIN)",
+                    "origin": "decorator"
+                },
+                {
+                    "file": "test\\trustlab\\auth.py",
+                    "line": 41,
+                    "end_line": 41,
+                    "code": "authenticated().role not in roles",
+                    "required_truth": false,
+                    "guard_kind": "deny",
+                    "branch": {
+                        "file": "test\\trustlab\\auth.py",
+                        "line": 42,
+                        "end_line": 42,
+                        "code": "                abort(403)"
+                    }
+                }
+            ],
+            "role_constraints": {
+                "authenticated().role": {
+                    "allowed_roles": [
+                        "Role.ADMIN",
+                        "Role.MODERATOR"
+                    ],
+                    "excluded_roles": []
+                }
+            }
+        },
+        {
+            "file": "test\\trustlab\\routes.py",
+            "line": 89,
+            "sink_evidence": "    subprocess.getstatusoutput('echo trustlab-admin-settings')",
+            "function": "get_settings",
+            "trust_layers": [
+                "Role.ADMIN"
+            ],
+            "excluded_roles": [],
+            "required_scopes": [],
+            "scope_associated_roles": [],
+            "scope_role_associations": [],
+            "authentication_required": null,
+            "access_requirements": {
+                "kind": "role",
+                "subject": "authenticated().role",
+                "operator": "IN",
+                "roles": [
+                    "Role.ADMIN"
+                ],
+                "evidence": {
+                    "file": "test\\trustlab\\auth.py",
+                    "line": 41,
+                    "end_line": 41,
+                    "code": "authenticated().role not in roles",
+                    "required_truth": false,
+                    "guard_kind": "deny",
+                    "branch": {
+                        "file": "test\\trustlab\\auth.py",
+                        "line": 42,
+                        "end_line": 42,
+                        "code": "                abort(403)"
+                    }
+                }
+            },
+            "additional_conditions": [],
+            "unresolved_restrictions": [],
+            "supplementary_authorization_rules": [
+                {
+                    "name": "require_roles",
+                    "validation": "source_verified",
+                    "claims": {
+                        "authentication_required": true,
+                        "required_roles": [],
+                        "roles_from_arguments": true,
+                        "scope_from_arguments": false,
+                        "operator": "AND"
+                    }
+                }
+            ],
+            "decorator_roles": [
+                "Role.ADMIN"
+            ],
+            "inline_roles": [],
+            "resolved_by": [
+                "decorator"
+            ],
+            "restriction_type": "ROLE",
+            "resolution": "deterministic_local",
+            "evidence": [
+                {
+                    "file": "test\\trustlab\\routes.py",
+                    "line": 87,
+                    "end_line": 87,
+                    "code": "require_roles(Role.ADMIN)",
+                    "origin": "decorator"
+                },
+                {
+                    "file": "test\\trustlab\\auth.py",
+                    "line": 41,
+                    "end_line": 41,
+                    "code": "authenticated().role not in roles",
+                    "required_truth": false,
+                    "guard_kind": "deny",
+                    "branch": {
+                        "file": "test\\trustlab\\auth.py",
+                        "line": 42,
+                        "end_line": 42,
+                        "code": "                abort(403)"
+                    }
+                }
+            ],
+            "role_constraints": {
+                "authenticated().role": {
+                    "allowed_roles": [
+                        "Role.ADMIN"
+                    ],
+                    "excluded_roles": []
+                }
+            }
+        },
+        {
+            "file": "test\\trustlab\\services.py",
+            "line": 24,
+            "sink_evidence": "    subprocess.run(",
+            "function": "read_document",
+            "trust_layers": [],
+            "excluded_roles": [],
+            "required_scopes": [],
+            "scope_associated_roles": [],
+            "scope_role_associations": [],
+            "authentication_required": null,
+            "access_requirements": {
+                "kind": "unresolved",
+                "expression": "can_read(principal, doc)",
+                "required_truth": true,
+                "reason": "Unsupported authorization expression",
+                "evidence": {
+                    "file": "test\\trustlab\\services.py",
+                    "line": 22,
+                    "end_line": 22,
+                    "code": "not can_read(principal, doc)",
+                    "required_truth": false,
+                    "guard_kind": "deny",
+                    "branch": {
+                        "file": "test\\trustlab\\services.py",
+                        "line": 23,
+                        "end_line": 23,
+                        "code": "        abort(403)"
+                    }
+                },
+                "supplementary_classification": {
+                    "category": "authorization",
+                    "validated": true
+                }
+            },
+            "additional_conditions": [],
+            "unresolved_restrictions": [
+                {
+                    "kind": "unresolved",
+                    "expression": "can_read(principal, doc)",
+                    "required_truth": true,
+                    "reason": "Unsupported authorization expression",
+                    "evidence": {
+                        "file": "test\\trustlab\\services.py",
+                        "line": 22,
+                        "end_line": 22,
+                        "code": "not can_read(principal, doc)",
+                        "required_truth": false,
+                        "guard_kind": "deny",
+                        "branch": {
+                            "file": "test\\trustlab\\services.py",
+                            "line": 23,
+                            "end_line": 23,
+                            "code": "        abort(403)"
+                        }
+                    },
+                    "supplementary_classification": {
+                        "category": "authorization",
+                        "validated": true
+                    }
+                }
+            ],
+            "supplementary_authorization_rules": [],
+            "decorator_roles": [],
+            "inline_roles": [],
+            "resolved_by": [],
+            "restriction_type": "UNKNOWN",
+            "resolution": "partial",
+            "evidence": [
+                {
+                    "file": "test\\trustlab\\services.py",
+                    "line": 22,
+                    "end_line": 22,
+                    "code": "not can_read(principal, doc)",
+                    "required_truth": false,
+                    "guard_kind": "deny",
+                    "branch": {
+                        "file": "test\\trustlab\\services.py",
+                        "line": 23,
+                        "end_line": 23,
+                        "code": "        abort(403)"
+                    }
+                }
+            ],
+            "role_constraints": {}
+        },
+        {
+            "file": "test\\trustlab\\services.py",
+            "line": 45,
+            "sink_evidence": "    subprocess.call(",
+            "function": "review_document",
+            "trust_layers": [
+                "Role.ADMIN",
+                "Role.MODERATOR"
+            ],
+            "excluded_roles": [],
+            "required_scopes": [],
+            "scope_associated_roles": [],
+            "scope_role_associations": [],
+            "authentication_required": null,
+            "access_requirements": {
+                "kind": "role",
+                "subject": "principal.role",
+                "operator": "IN",
+                "roles": [
+                    "Role.ADMIN",
+                    "Role.MODERATOR"
+                ],
+                "evidence": {
+                    "file": "test\\trustlab\\services.py",
+                    "line": 42,
+                    "end_line": 42,
+                    "code": "principal.role not in (Role.MODERATOR, Role.ADMIN)",
+                    "required_truth": false,
+                    "guard_kind": "deny",
+                    "branch": {
+                        "file": "test\\trustlab\\services.py",
+                        "line": 43,
+                        "end_line": 43,
+                        "code": "        abort(403)"
+                    }
+                }
+            },
+            "additional_conditions": [],
+            "unresolved_restrictions": [],
+            "supplementary_authorization_rules": [],
+            "decorator_roles": [],
+            "inline_roles": [
+                "Role.ADMIN",
+                "Role.MODERATOR"
+            ],
+            "resolved_by": [
+                "inline_guard"
+            ],
+            "restriction_type": "ROLE",
+            "resolution": "deterministic_local",
+            "evidence": [
+                {
+                    "file": "test\\trustlab\\services.py",
+                    "line": 42,
+                    "end_line": 42,
+                    "code": "principal.role not in (Role.MODERATOR, Role.ADMIN)",
+                    "required_truth": false,
+                    "guard_kind": "deny",
+                    "branch": {
+                        "file": "test\\trustlab\\services.py",
+                        "line": 43,
+                        "end_line": 43,
+                        "code": "        abort(403)"
+                    }
+                }
+            ],
+            "role_constraints": {
+                "principal.role": {
+                    "allowed_roles": [
+                        "Role.ADMIN",
+                        "Role.MODERATOR"
+                    ],
+                    "excluded_roles": []
+                }
+            }
+        },
+        {
+            "file": "test\\trustlab\\services.py",
+            "line": 34,
+            "sink_evidence": "    subprocess.check_call(",
+            "function": "edit_document",
+            "trust_layers": [
+                "Role.USER"
+            ],
+            "excluded_roles": [],
+            "required_scopes": [],
+            "scope_associated_roles": [],
+            "scope_role_associations": [],
+            "authentication_required": null,
+            "access_requirements": {
+                "operator": "AND",
+                "operands": [
+                    {
+                        "kind": "role",
+                        "subject": "principal.role",
+                        "operator": "IN",
+                        "roles": [
+                            "Role.USER"
+                        ],
+                        "evidence": {
+                            "file": "test\\trustlab\\services.py",
+                            "line": 32,
+                            "end_line": 32,
+                            "code": "principal.role != Role.USER or principal.id != doc['owner']",
+                            "required_truth": false,
+                            "guard_kind": "deny",
+                            "branch": {
+                                "file": "test\\trustlab\\services.py",
+                                "line": 33,
+                                "end_line": 33,
+                                "code": "        abort(403)"
+                            }
+                        }
+                    },
+                    {
+                        "kind": "condition",
+                        "operator": "EQ",
+                        "left": "principal.id",
+                        "right": "doc['owner']",
+                        "expression": "principal.id == doc['owner']",
+                        "evidence": {
+                            "file": "test\\trustlab\\services.py",
+                            "line": 32,
+                            "end_line": 32,
+                            "code": "principal.role != Role.USER or principal.id != doc['owner']",
+                            "required_truth": false,
+                            "guard_kind": "deny",
+                            "branch": {
+                                "file": "test\\trustlab\\services.py",
+                                "line": 33,
+                                "end_line": 33,
+                                "code": "        abort(403)"
+                            }
+                        }
+                    }
+                ]
+            },
+            "additional_conditions": [
+                {
+                    "kind": "condition",
+                    "operator": "EQ",
+                    "left": "principal.id",
+                    "right": "doc['owner']",
+                    "expression": "principal.id == doc['owner']",
+                    "evidence": {
+                        "file": "test\\trustlab\\services.py",
+                        "line": 32,
+                        "end_line": 32,
+                        "code": "principal.role != Role.USER or principal.id != doc['owner']",
+                        "required_truth": false,
+                        "guard_kind": "deny",
+                        "branch": {
+                            "file": "test\\trustlab\\services.py",
+                            "line": 33,
+                            "end_line": 33,
+                            "code": "        abort(403)"
+                        }
+                    }
+                }
+            ],
+            "unresolved_restrictions": [],
+            "supplementary_authorization_rules": [],
+            "decorator_roles": [],
+            "inline_roles": [
+                "Role.USER"
+            ],
+            "resolved_by": [
+                "inline_guard"
+            ],
+            "restriction_type": "ROLE",
+            "resolution": "deterministic_local",
+            "evidence": [
+                {
+                    "file": "test\\trustlab\\services.py",
+                    "line": 32,
+                    "end_line": 32,
+                    "code": "principal.role != Role.USER or principal.id != doc['owner']",
+                    "required_truth": false,
+                    "guard_kind": "deny",
+                    "branch": {
+                        "file": "test\\trustlab\\services.py",
+                        "line": 33,
+                        "end_line": 33,
+                        "code": "        abort(403)"
+                    }
+                }
+            ],
+            "role_constraints": {
+                "principal.role": {
+                    "allowed_roles": [
+                        "Role.USER"
+                    ],
+                    "excluded_roles": []
+                }
+            }
+        }
+    ],
+    "statistics": {
+        "sinks_processed": 14,
+        "decorator_role_resolution": 6,
+        "inline_guard_resolution": 4,
+        "scope_associated_roles": 2,
+        "authentication_only": 0,
+        "conditional_access": 2,
+        "unresolved_restrictions": 2,
+        "no_local_check": 3,
+        "unreachable": 0,
+        "errors": 0
+    }
+}
